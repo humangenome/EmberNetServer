@@ -11,6 +11,20 @@ section here cannot be released.
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-05
+
+### Server
+
+#### Changed
+
+- The server makes no backups while `Saves` or `Saves/backups` is a link, and its log says so. Use normal folders to get the hourly backups back.
+- A linked folder inside `Saves/backups` is left alone and doesn't count toward the 6.
+- Backups made by 0.2.6 and older stay where they are and don't count toward the 6. Delete the ones you don't need.
+
+#### Fixed
+
+- The server deletes only the backups it made itself, and still keeps the newest 6. Before, it could delete folders you put in `Saves/backups`, and folders in another place that `Saves/backups` was linked to.
+
 ## [0.2.6] - 2026-11-19
 
 ### Server
