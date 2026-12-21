@@ -37,7 +37,15 @@ jobs:
           fi
           echo "tag ${TAG} is a release version"
 
+      # The whole history and every tag, for the previous-release check below.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      # A release must hold the release before it, pre-releases included, or it
+      # takes back that one's fixes without a word.
+      - name: The previous release is in this commit's history
+        run: bash tools/ci/check-previous-tag.sh "${TAG}"
 
       # The tag must equal the version stamped in the build and the CHANGELOG.
       # Three siblings published a release whose binary reported a different

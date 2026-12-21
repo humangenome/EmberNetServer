@@ -38,6 +38,10 @@ jobs:
             echo "::endgroup::"
           done
 
+      # The release workflow refuses a tag that does not hold the release before it.
+      - name: Previous-release check tests
+        run: bash tools/ci/test-check-previous-tag.sh
+
       - name: Shell scripts parse clean
         run: |
           for f in tools/ci/*.sh; do bash -n "$f"; echo "OK $f"; done
