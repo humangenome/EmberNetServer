@@ -111,8 +111,8 @@ done < <(grep -E '^\[[^]]+\]:[[:space:]]' "${body_file}" || true)
 # ------------ hosting footer
 
 # One line per version, never a choice. Through 0.2.7 a page ends "Hosting: ... runs EmberNet for you." From 0.2.8 it
-# says that Emberville servers are being added, because nobody can rent one yet. The release that comes out when they
-# are on sale needs its own line here and, in the server repository, in extract-changelog.sh.
+# says that Emberville servers are being added: none could be rented when 0.2.8 came out, in December 2026. The first
+# release after they go on sale needs its own line here and, in the server repository, in extract-changelog.sh.
 expected_re="^Hosting: \[SurvivalServers\.com\]\(https://www\.survivalservers\.com/services/game_servers/${SLUG}/\?[^)]*utm_[^)]*\) runs ${PRODUCT} for you\.$"
 expected_text="Hosting: [SurvivalServers.com](https://www.survivalservers.com/services/game_servers/${SLUG}/?utm_...) runs ${PRODUCT} for you."
 if [[ $(printf '%s\n' "${version}" 0.2.8 | sort -V | head -n 1) == 0.2.8 ]]; then
