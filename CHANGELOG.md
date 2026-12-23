@@ -11,6 +11,26 @@ section here cannot be released.
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-29
+
+### Server
+
+#### Changed
+
+- A player who tries to join a full server is told "This server is full." Before, the game said the server didn't answer. The player needs EmberNet 0.2.8 too. Players on 0.2.6 can still join your server, but they don't get that message.
+
+### Client
+
+#### Changed
+
+- If Check for updates in Settings fails, it now says so and shows a Download EmberNet button. Before, it could tell you EmberNet was up to date when the check had failed.
+- From this version on, an update keeps your current version until the new one has started, so EmberNet still opens if Windows blocks the new version.
+- The app includes Microsoft's December 2026 .NET security update.
+
+#### Fixed
+
+- When a server is full, the game now says "This server is full." The server needs 0.2.8 too. Before, the game tried for about 30 seconds and then said the server didn't answer.
+
 ## [0.2.7] - 2026-12-05
 
 ### Server
