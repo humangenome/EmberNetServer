@@ -110,7 +110,15 @@ done < <(grep -E '^\[[^]]+\]:[[:space:]]' "${body_file}" || true)
 
 # ------------ hosting footer
 
+# One line per version, never a choice. Through 0.2.7 a page ends "Hosting: ... runs EmberNet for you." From 0.2.8 it
+# says that Emberville servers are being added, because nobody can rent one yet. The release that comes out when they
+# are on sale needs its own line here and, in the server repository, in extract-changelog.sh.
 expected_re="^Hosting: \[SurvivalServers\.com\]\(https://www\.survivalservers\.com/services/game_servers/${SLUG}/\?[^)]*utm_[^)]*\) runs ${PRODUCT} for you\.$"
+expected_text="Hosting: [SurvivalServers.com](https://www.survivalservers.com/services/game_servers/${SLUG}/?utm_...) runs ${PRODUCT} for you."
+if [[ $(printf '%s\n' "${version}" 0.2.8 | sort -V | head -n 1) == 0.2.8 ]]; then
+    expected_re="^\[SurvivalServers\.com\]\(https://www\.survivalservers\.com/services/game_servers/${SLUG}/\?utm_source=github&utm_medium=release_notes&utm_campaign=embernet\) is adding Emberville servers with ${PRODUCT} installed\.$"
+    expected_text="[SurvivalServers.com](https://www.survivalservers.com/services/game_servers/${SLUG}/?utm_source=github&utm_medium=release_notes&utm_campaign=embernet) is adding Emberville servers with ${PRODUCT} installed."
+fi
 footer_line=$(printf '%s\n' "${body}" | awk 'NF {l=$0} END {print l}')
 # `|| true` is load-bearing: under `set -e -o pipefail` a grep that matches
 # nothing kills the whole script, and a body with no rule is exactly the case
@@ -118,7 +126,7 @@ footer_line=$(printf '%s\n' "${body}" | awk 'NF {l=$0} END {print l}')
 rule_line=$(printf '%s\n' "${body}" | { grep -n '^---$' || true; } | tail -1 | cut -d: -f1)
 
 if [[ ! ${footer_line} =~ ${expected_re} ]]; then
-    fail "last line must be the hosting footer: Hosting: [SurvivalServers.com](https://www.survivalservers.com/services/game_servers/${SLUG}/?utm_...) runs ${PRODUCT} for you."
+    fail "last line must be the hosting footer: ${expected_text}"
 elif [[ -z ${rule_line} ]]; then
     fail "hosting footer must be preceded by a '---' rule"
 fi

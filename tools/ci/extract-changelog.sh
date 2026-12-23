@@ -50,7 +50,13 @@ fi
 # Promote headings one level: #### -> ###, ### -> ##.
 body=$(printf '%s\n' "${body}" | sed -E 's/^#### /### /; s/^### (Server|Client)$/## \1/')
 
-rendered=$(printf '%s\n\n---\n\nHosting: [SurvivalServers.com](%s) runs EmberNet for you.\n' "${body}" "${HOSTING_URL}")
+# The last line goes by version, as lint-release-notes.sh wants it: from 0.2.8 on, Emberville servers are being added.
+if [[ $(printf '%s\n' "${version}" 0.2.8 | sort -V | head -n 1) == 0.2.8 ]]; then
+    hosting="[SurvivalServers.com](${HOSTING_URL}) is adding Emberville servers with EmberNet installed."
+else
+    hosting="Hosting: [SurvivalServers.com](${HOSTING_URL}) runs EmberNet for you."
+fi
+rendered=$(printf '%s\n\n---\n\n%s\n' "${body}" "${hosting}")
 
 if [[ -n ${out} ]]; then
     printf '%s' "${rendered}" > "${out}"
